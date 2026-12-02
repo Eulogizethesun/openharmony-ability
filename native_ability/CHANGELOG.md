@@ -9,10 +9,13 @@
 - `setColorMode` completion channel (#222): success and failure are both reported, one
   completion per take (FIFO). Rust side: `take_color_mode_completion() -> Option<bool>`;
   the pre-#222 failure slot is gone (failure text stays in the error log).
-- reveal-in-dir (#223): re-pinned to the explicit PC file-manager Want — the 2026-11-24
-  system update intercepts implicit `viewData` wants through the system app selector, so
-  the implicit form opened nothing. No-fallback policy unchanged; 16000019 / 16000011 /
-  16000003 documented on the error face.
+- reveal-in-dir (#223): keeps the implicit `ohos.want.action.viewData` Want
+  (`parameters.fileUri` + `external_storage_uuid`, no bundle/ability/module triple, and no
+  vendor pin — the adaptation contract forbids hard-coding the Huawei file manager). Known
+  boundary: after the 2026-11-24 system update the system app selector may intercept
+  multi-match viewData wants, so a picked non-file-manager handler reveals nothing. The
+  no-fallback policy is unchanged and an unmatched system fails loudly; the error face
+  documents 16000019 / 16000001 as unsupported and 16000011 as a calling-context error.
 - Webview zoom: `zoomAccess(true)` is always set; programmatic and gesture zoom no longer
   follow the `zoom_hotkeys` switch (keyboard zoom is host-synthesized; Ctrl+= / Ctrl+-
   page zoom is ArkWeb-engine-native and outside the switch either way).
