@@ -1,3 +1,39 @@
+# 1.0.0-beta.3
+
+- Window close-veto flow: `onWindowExit` is wired on both web chains; a veto notifies the
+  runtime and the runtime drives the physical destroy itself (main-window id 0 remains a
+  disclosed no-op) (#3 #19).
+- Window operations: minimize/maximize/restore/recover serialize through a per-window queue;
+  menu maximize routes through `WindowManager.maximizeWindow` (#2 #27); `wake_installed_app`
+  fires on window status/focus queues (#1).
+- `setColorMode` completion channel (#222): success and failure are both reported, one
+  completion per take (FIFO). Rust side: `take_color_mode_completion() -> Option<bool>`;
+  the pre-#222 failure slot is gone (failure text stays in the error log).
+- reveal-in-dir (#223): re-pinned to the explicit PC file-manager Want — the 2026-11-24
+  system update intercepts implicit `viewData` wants through the system app selector, so
+  the implicit form opened nothing. No-fallback policy unchanged; 16000019 / 16000011 /
+  16000003 documented on the error face.
+- Webview zoom: `zoomAccess(true)` is always set; programmatic and gesture zoom no longer
+  follow the `zoom_hotkeys` switch (keyboard zoom is host-synthesized; Ctrl+= / Ctrl+-
+  page zoom is ArkWeb-engine-native and outside the switch either way).
+- Webview scale-change events now reach Rust: new `on_scale_change` builder and the
+  `scale_change` gating option; the router's ack family gained the `scale-change` arm with
+  the usual staleness guard.
+- Element fullscreen: ArkWeb element fullscreen enter/exit is forwarded over the bridge
+  (`onFullScreenEnter` / `onFullScreenExit`, opt-in via `eventOptions.fullScreenChange`);
+  purely additive wire delta — mixed HAR/Rust versions degrade lazily.
+- Display monitoring (#134): listeners are a process-level singleton that offs the previous
+  handle generation before re-arming (duplicate layout events on stage re-entry are gone),
+  and registration no longer sits behind the window gate.
+- Budgets and guards: clipboard read gets a 60 s budget for the system authorization dialog
+  (#20); print / create_pdf 60 s bridge budget (#41) with `activePrintTasks` race guards
+  (#23); per-window blur fan-out and owner-checked window-key cleanup (#21).
+- Cleanup: removed the dead global_shortcut event chain (+ its crossbeam dependency), the
+  reserved `generate_window_id` export, the unused hilog binding dep under the `log`
+  feature, and the dead `isZoomHotkeysEnabled` re-export.
+- Package metadata: `BuildProfile.ets` `HAR_VERSION` now tracks the package version — the
+  beta.2 tarball shipped the stale `1.0.0-beta.1` string.
+
 # 1.0.0-beta.2
 
 - New `allBridgePlugins` barrel export: one aggregated `LazyPlugin[]` covering every shipped
