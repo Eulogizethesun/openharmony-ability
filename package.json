@@ -12,7 +12,7 @@
     "lint:rs:x86_64": "cargo clippy --workspace --target x86_64-unknown-linux-ohos --all-targets --all-features -- -D warnings",
     "prek": "prek run",
     "prepare": "prek install",
-    "pack": "ohpm-rs pack --workspace --output dist",
+    "pack": "node scripts/pack-aggregate.mjs",
     "test:release": "node --test scripts/release.test.js",
     "test:demo": "node --test scripts/demo-ui.test.js",
     "demo:smoke": "node scripts/demo-smoke.mjs",
