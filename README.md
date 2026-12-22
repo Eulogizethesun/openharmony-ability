@@ -75,7 +75,7 @@ cargo check --workspace     # Check all Rust crates
 pnpm run lint               # ArkTS oxlint + OHOS multi-arch Rust clippy
 npm run format              # Format Rust and ArkTS/JSON5 sources
 pnpm run prek --all-files   # Run all pre-commit checks (matches CI)
-npm run pack                # Build HAR packages into dist/
+npm run pack                # Build the aggregate @ylong-rs/ohrs-ability HAR into ability.har
 ```
 
 ## Usage
