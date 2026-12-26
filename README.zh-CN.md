@@ -75,7 +75,7 @@ cargo check --workspace     # 检查所有 Rust crate
 pnpm run lint               # ArkTS oxlint + OHOS 多架构 Rust clippy
 npm run format              # 格式化 Rust 与 ArkTS/JSON5
 pnpm run prek --all-files   # 运行全量 pre-commit 检查（与 CI 一致）
-npm run pack                # 打包单个聚合 HAR（@ylong-rs/ohrs-ability）到 ability.har
+npm run pack                # 构建所有 HAR 包至 dist/
 ```
 
 ## 使用
