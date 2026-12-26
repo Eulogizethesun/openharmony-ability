@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta.5] - 2026-12-26
+
+Aggregate `@ylong-rs/ohrs-ability` release built from the ohdev sync to harmony-contrib main (`5c58b130`, upstream `1.0.0-beta.11`): one self-contained HAR containing the core package plus all 20 bridge plugins (21 factories).
+
+### Changed
 - Keep the bridge session alive across a main-UIAbility handoff (multi-UIAbility session keepalive): `AbilityStageRegistry` / `WindowManager` track a dynamic primary window id and promote a surviving independent stage when the primary stage is unregistered (excluding terminating stages); `SessionTeardown.propagatePrimaryPromotion` rebinds bridge hosts, `ProcessInitializer` context mapping and Rust `onPrimaryStagePromoted` observers when a promoted primary closes; `NativeAbility.onDestroy` skips teardown when the session was already handed off or finalized elsewhere; `BridgeHost.dispose` releases module ownership synchronously so a relaunch during an in-flight dispose does not race; `WindowManager.closeAbility` never falls back to a promoted primary when stage 0 is gone; `terminateAllAbilityWindows` bounds non-primary terminations with a per-step timeout; duplicate launch recovers the existing session instead of creating a new one; a process-exit latch (`BridgeHostRegistry.markProcessExiting`) set on final teardown makes any duplicate UIAbility launched into the same process during the exit terminate itself instead of creating a session against the exited Rust runtime.
 
 ## [1.0.0-beta.4] - 2026-12-22
